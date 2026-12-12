@@ -1,0 +1,39 @@
+{%- if messages and messages[0]['role'] == 'system' %}
+    {{- '<|im_start|>system\n' + messages[0]['content'] + '<|im_end|>' }}
+{%- else %}
+    {{- '<|im_start|>system\nYou are a helpful assistant.<|im_end|>' }}
+{%- endif %}
+{%- for message in messages %}
+    {%- if not (loop.first and message.role == 'system') %}
+        {{- '\n<|im_start|>' + message.role + '\n' }}
+        {%- if message.role == 'assistant' %}{% generation %}
+            {%- if message.content is string %}
+                {{- message.content }}
+            {%- else %}
+                {%- for content in message.content %}
+                    {%- if content.type == 'text' %}{{- content.text }}{% endif %}
+                {%- endfor %}
+            {%- endif %}
+            {%- if not loop.last or message.get('finished', true) %}{{- '<|im_end|>' }}{% endif %}
+        {% endgeneration %}
+        {%- else %}
+            {%- if message.content is string %}
+                {{- message.content }}
+            {%- else %}
+                {%- for content in message.content %}
+                    {%- if content.type in ['image', 'image_url'] %}
+                        {{- '<|vision_start|><|image_pad|><|vision_end|>' }}
+                    {%- elif content.type == 'video' %}
+                        {{- '<|vision_start|><|video_pad|><|vision_end|>' }}
+                    {%- elif content.type == 'text' %}
+                        {{- content.text }}
+                    {%- endif %}
+                {%- endfor %}
+            {%- endif %}
+            {{- '<|im_end|>' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '\n<|im_start|>assistant\n' }}
+{%- endif %}

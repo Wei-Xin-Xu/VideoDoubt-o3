@@ -1,0 +1,57 @@
+# VideoDoubt-o3 supervised fine-tuning configuration.
+# Set the local model and training data paths before launching SFT.
+
+model:
+  model_name_or_path: models/Qwen2.5-VL-7B-Instruct
+  use_flash_attention: true
+  trust_remote_code: true
+  freeze_vision_tower: true
+
+data:
+  train_dataset:
+    data_paths:
+      - data/videodoubt_o3_sft_train.parquet
+    processor_name: vision_iterable
+    shuffle: true
+    max_seq_len: 16384
+    max_pixels: 200704
+    min_pixels: 3136
+    video_fps: 1.0
+    max_frames: 20
+    assistant_only_loss: true
+    packing:
+      enable: true
+      max_seq_len: 16384
+      buffer_size: 128
+      max_buffer_size: 512
+      strategy: first_fit
+      shuffle: true
+
+training:
+  output_dir: outputs/videodoubt_o3_sft
+  run_name: videodoubt_o3_sft
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 2
+  gradient_checkpointing: true
+  optim: adamw_torch
+  learning_rate: 1.5e-5
+  weight_decay: 0.0
+  warmup_ratio: 0.05
+  lr_scheduler_type: cosine
+  max_grad_norm: 1.0
+  bf16: true
+  fp16: false
+  tf32: true
+  logging_steps: 1
+  save_strategy: steps
+  save_steps: 500
+  save_total_limit: 2
+  report_to: none
+  remove_unused_columns: false
+  dataloader_num_workers: 8
+  ddp_find_unused_parameters: false
+  ddp_timeout: 7200
+  seed: 42
+
+# With 24 processes, batch size 1, and accumulation 2, the global batch size is 48.
