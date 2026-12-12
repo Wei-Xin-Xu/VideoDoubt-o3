@@ -1,16 +1,12 @@
-<h1 align="center">VideoDoubt-o3</h1>
+<h1 align="center">VideoDoubt-o3（AAAI 2027）</h1>
 <p align="center"><strong>Doubt-Driven Agentic Reasoning for Active Evidence Seeking in Long Video Understanding</strong></p>
-<p align="center">Weixin Xu · Zhenyu Yang · Yuhang Hu · Zhisheng Zhong · Shengsheng Qian (corresponding author) · Changsheng Xu</p>
-<p align="center"><strong>Accepted to AAAI 2027 (Main Technical Track)</strong></p>
-<p align="center"><a href="#overview">Overview</a> · <a href="#results">Results</a> · <a href="#getting-started">Getting Started</a> · <a href="#training">Training</a> · <a href="#citation">Citation</a></p>
-
-## News
-
-- **AAAI 2027:** VideoDoubt-o3 was accepted to the main technical track of the AAAI Conference on Artificial Intelligence.
+<p align="center"><a href="#overview">🔎 Overview</a> · <a href="#getting-started">🚀 Getting Started</a> · <a href="#training">🛠️ Training</a> · <a href="#reward-and-action-protocol">🎯 Reward</a> · <a href="#citation">📖 Citation</a></p>
 
 ## Overview
 
 A long video may show the clue needed to answer a question only once. VideoDoubt-o3 reads video segments in order, keeps track of what remains unknown, and can return to a previously viewed interval to check a specific detail. It builds on [Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct).
+
+[![VideoDoubt-o3 framework: the agent revisits a food hygiene sign to check which score is circled, updates its memory, and answers after verifying the evidence.](assets/framework.png)](assets/framework.png)
 
 | Signal | How the agent uses it |
 | --- | --- |
@@ -19,15 +15,6 @@ A long video may show the clue needed to answer a question only once. VideoDoubt
 | `CHALLENGE` | Checks a draft against the evidence. A failed check allows more viewing; after a pass, the normal protocol generates `ANSWER` in a separate model call. |
 
 This repository contains the [rollout implementation](recurrent/impls/async_videodoubt_o3.py), [interaction prompt](prompts/system_prompt.txt), [reward function](custom_rewards/videodoubt_o3_reward.py), data preparation code, and training configurations. It **does not include datasets, videos, model checkpoints, teacher-trajectory generation, or the benchmark evaluation harness**.
-
-## Results
-
-Scores from Table 1 of the paper. Video-MME is reported without subtitles; its Long subset is shown separately and is not counted twice in the seven-benchmark average.
-
-| Model | LVBench | MINERVA | MLVU | Video-MME | Video-MME Long | VideoMMMU | SciVideoBench | WorldSense | Average |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Qwen2.5-VL-7B | 35.4 | 30.7 | 46.5 | 58.7 | 50.5 | 45.3 | 18.6 | 36.4 | 38.8 |
-| **VideoDoubt-o3-7B** | **46.6** | **36.3** | **52.1** | **61.3** | **52.7** | **55.3** | **29.4** | **41.8** | **46.1** |
 
 ## Getting Started
 
@@ -84,8 +71,6 @@ bash scripts/run_rl.sh
 The recurrent trainer must import the top-level `recurrent` package in this directory. `scripts/run_rl.sh` places the package root on `PYTHONPATH` before launching the trainer.
 
 ## Reward and action protocol
-
-The released reward matches the paper:
 
 ```text
 R = R_answer + R_format + R_bonus + R_timing
