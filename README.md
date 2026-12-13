@@ -1,6 +1,10 @@
 <h1 align="center">VideoDoubt-o3（AAAI 2027）</h1>
 <p align="center"><strong>Doubt-Driven Agentic Reasoning for Active Evidence Seeking in Long Video Understanding</strong></p>
-<p align="center"><a href="#overview">🔎 Overview</a> · <a href="#getting-started">🚀 Getting Started</a> · <a href="#training">🛠️ Training</a> · <a href="#reward-and-action-protocol">🎯 Reward</a> · <a href="#citation">📖 Citation</a></p>
+<p align="center"><a href="#news">📰 News</a> · <a href="#overview">🔎 Overview</a> · <a href="#getting-started">🚀 Getting Started</a> · <a href="#training">🛠️ Training</a> · <a href="#reward-and-action-protocol">🎯 Reward</a> · <a href="#citation">📖 Citation</a></p>
+
+## News
+
+- **2026-11-30:** 🔥 **Paper Accepted:** Our paper *VideoDoubt-o3* has been accepted to the **AAAI 2027 Main Technical Track**! Explore the [framework](#overview) and [training code](#training).
 
 ## Overview
 
